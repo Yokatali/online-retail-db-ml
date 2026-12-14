@@ -25,15 +25,19 @@ The Online Retail II dataset is stored in a PostgreSQL database running in Docke
 ## How to Run
 
 1. Put `online_retail_II.csv` into the `data/` folder.
-2. Start everything:
+2. Create the settings file from the example:
+   ```bash
+   cp .env.example .env
+   ```
+3. Start everything:
    ```bash
    docker compose up --build -d
    ```
-3. Wait about one minute for the data to load:
+4. Wait about one minute for the data to load:
    ```bash
    docker logs retail_loader
    ```
-4. Open http://localhost:8000 and click **Train Sales Forecast** and **Train Anomaly Detection**.
+5. Open http://localhost:8000 and click **Train Sales Forecast** and **Train Anomaly Detection**.
 
 Stop: `docker compose down` (add `-v` to delete the database).
 
@@ -65,7 +69,7 @@ A Postman collection is in `postman_collection.json`.
 ```
 Project/
 ├── docker-compose.yml
-├── .env
+├── .env.example            database settings (copy to .env)
 ├── data/                     dataset (not in Git)
 ├── database/
 │   ├── init/01_schema.sql    tables and indexes
