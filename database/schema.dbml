@@ -1,0 +1,79 @@
+Table COUNTRY {
+  CountryID int [pk]
+  CountryName varchar [not null, unique]
+}
+
+Table CUSTOMER {
+  CustomerID int [pk]
+  CountryID int [not null]
+}
+
+Table INVOICE {
+  InvoiceNo varchar [pk, note: 'Starts with C if cancelled']
+  InvoiceDate timestamp [not null]
+  CustomerID int [null, note: 'Empty for guest purchases']
+  CountryID int [not null]
+
+  indexes {
+    InvoiceDate
+    CustomerID
+  }
+}
+
+Table PRODUCT {
+  StockCode varchar [pk]
+  Description varchar
+}
+
+Table INVOICE_LINE {
+  InvoiceNo varchar [pk]
+  StockCode varchar [pk]
+  Quantity int [not null, note: 'Negative for cancellations']
+  UnitPrice decimal [not null]
+
+  indexes {
+    StockCode
+  }
+}
+
+Table MODEL_RUN {
+  RunID int [pk, increment]
+  ModelName varchar [not null]
+  Task varchar [not null, note: 'FORECAST or ANOMALY']
+  RunDate timestamp [not null]
+}
+
+Table MODEL_METRIC {
+  RunID int [pk]
+  MetricName varchar [pk]
+  MetricValue decimal [not null]
+}
+
+Table SALES_FORECAST {
+  RunID int [pk]
+  StockCode varchar [pk]
+  WeekStart date [pk]
+  PredictedQty decimal [not null]
+
+  indexes {
+    (StockCode, WeekStart)
+  }
+}
+
+Table ANOMALY_RESULT {
+  RunID int [pk]
+  InvoiceNo varchar [pk]
+  AnomalyScore decimal [not null]
+  IsAnomaly boolean [not null]
+}
+
+Ref: CUSTOMER.CountryID > COUNTRY.CountryID
+Ref: INVOICE.CustomerID > CUSTOMER.CustomerID
+Ref: INVOICE.CountryID > COUNTRY.CountryID
+Ref: INVOICE_LINE.InvoiceNo > INVOICE.InvoiceNo
+Ref: INVOICE_LINE.StockCode > PRODUCT.StockCode
+Ref: MODEL_METRIC.RunID > MODEL_RUN.RunID
+Ref: SALES_FORECAST.RunID > MODEL_RUN.RunID
+Ref: SALES_FORECAST.StockCode > PRODUCT.StockCode
+Ref: ANOMALY_RESULT.RunID > MODEL_RUN.RunID
+Ref: ANOMALY_RESULT.InvoiceNo > INVOICE.InvoiceNo

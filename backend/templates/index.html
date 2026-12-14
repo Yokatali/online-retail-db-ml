@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Retail - Sales Forecast and Anomaly Detection</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/chart.umd.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Online Retail Dashboard</h1>
+        <p>PostgreSQL + Flask + scikit-learn</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Database Summary</h2>
+            <div id="summary" class="cards"></div>
+        </section>
+
+        <section>
+            <h2>Train Models</h2>
+            <p>Each button reads data from PostgreSQL, trains a model and saves the results back to the database.</p>
+            <button id="train-forecast">Train Sales Forecast</button>
+            <button id="train-anomaly">Train Anomaly Detection</button>
+            <p id="status"></p>
+        </section>
+
+        <section>
+            <h2>Sales Forecast</h2>
+            <select id="product-select"></select>
+            <canvas id="forecast-chart" height="110"></canvas>
+        </section>
+
+        <section>
+            <h2>Anomalous Invoices</h2>
+            <p id="anomaly-count"></p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Invoice</th>
+                        <th>Date</th>
+                        <th>Country</th>
+                        <th>Lines</th>
+                        <th>Quantity</th>
+                        <th>Amount</th>
+                        <th>Score</th>
+                    </tr>
+                </thead>
+                <tbody id="anomaly-table"></tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Model Runs and Metrics</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Run</th>
+                        <th>Model</th>
+                        <th>Task</th>
+                        <th>Date</th>
+                        <th>Metric</th>
+                        <th>Value</th>
+                    </tr>
+                </thead>
+                <tbody id="runs-table"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

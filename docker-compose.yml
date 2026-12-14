@@ -1,0 +1,48 @@
+services:
+  db:
+    image: postgres:16
+    container_name: retail_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./database/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  loader:
+    build: ./database/load
+    container_name: retail_loader
+    env_file: .env
+    environment:
+      DB_HOST: db
+      DATA_FILE: /data/online_retail_II.csv
+    volumes:
+      - ./data:/data
+    depends_on:
+      db:
+        condition: service_healthy
+
+  backend:
+    build: ./backend
+    container_name: retail_backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DB_HOST: db
+    ports:
+      - "8000:5000"
+    depends_on:
+      loader:
+        condition: service_completed_successfully
+
+volumes:
+  db_data:

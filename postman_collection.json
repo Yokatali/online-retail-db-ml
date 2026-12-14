@@ -1,0 +1,18 @@
+{
+  "info": {
+    "name": "Online Retail API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000" }
+  ],
+  "item": [
+    { "name": "Database summary", "request": { "method": "GET", "url": "{{baseUrl}}/api/summary" } },
+    { "name": "Train sales forecast", "request": { "method": "POST", "url": "{{baseUrl}}/api/train/forecast" } },
+    { "name": "Train anomaly detection", "request": { "method": "POST", "url": "{{baseUrl}}/api/train/anomaly" } },
+    { "name": "Model runs and metrics", "request": { "method": "GET", "url": "{{baseUrl}}/api/runs" } },
+    { "name": "Forecast products", "request": { "method": "GET", "url": "{{baseUrl}}/api/forecast/products" } },
+    { "name": "Forecast for one product", "request": { "method": "GET", "url": "{{baseUrl}}/api/forecast/85123A" } },
+    { "name": "Anomalous invoices", "request": { "method": "GET", "url": "{{baseUrl}}/api/anomalies" } }
+  ]
+}
