@@ -7,6 +7,10 @@ The Online Retail II dataset is stored in a PostgreSQL database running in Docke
 - **Sales forecasting:** weekly sales quantity of the 20 most popular products (RandomForestRegressor)
 - **Anomaly detection:** unusual invoices (IsolationForest)
 
+## Links
+
+- Medium article: https://medium.com/@yusuf.okatali.7/making-a-database-think-sales-forecasting-and-fraud-like-invoice-detection-with-postgresql-docker-f0a8a8f9b0f8
+
 ## Architecture
 
 ![Architecture](diagrams/architecture.png)
